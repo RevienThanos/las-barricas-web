@@ -1028,3 +1028,13 @@ button { background: none; border: 0; cursor: pointer; }
   .course__cols { columns: 1; }
   .mn__img img { max-width: 240px; }
 }
+
+/* Espacios sin foto todavía: ilustración en línea (dic 2026) */
+.space__art {
+  position: relative; display: grid; place-items: center; overflow: hidden; color: var(--brass);
+  background: radial-gradient(60% 70% at 50% 50%, rgba(198,161,91,.14), transparent 70%), repeating-linear-gradient(90deg, transparent 0 46px, rgba(198,161,91,.045) 46px 47px);
+}
+.space__art svg { width: min(62%, 420px); height: auto; transition: transform 1.6s var(--ease); }
+.space:hover .space__art svg { transform: rotate(-6deg) scale(1.03); }
+.space__art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 60%, rgba(29,24,19,.55)); pointer-events: none; }
+@media (max-width: 760px) { .space__art { aspect-ratio: 4 / 3; } .space__art svg { width: 58%; } }
