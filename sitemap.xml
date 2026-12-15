@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.sidreriacachopolasbarricas.es/</loc>
+    <lastmod>2026-10-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.sidreriacachopolasbarricas.es/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sidreriacachopolasbarricas.es/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sidreriacachopolasbarricas.es/"/>
+  </url>
+  <url>
+    <loc>https://www.sidreriacachopolasbarricas.es/en/</loc>
+    <lastmod>2026-10-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.sidreriacachopolasbarricas.es/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.sidreriacachopolasbarricas.es/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sidreriacachopolasbarricas.es/"/>
+  </url>
+  <url>
+    <loc>https://www.sidreriacachopolasbarricas.es/aviso-legal.html</loc>
+    <lastmod>2026-10-03</lastmod>
+  </url>
+  <url>
+    <loc>https://www.sidreriacachopolasbarricas.es/privacidad.html</loc>
+    <lastmod>2026-10-03</lastmod>
+  </url>
+  <url>
+    <loc>https://www.sidreriacachopolasbarricas.es/cookies.html</loc>
+    <lastmod>2026-10-03</lastmod>
+  </url>
+</urlset>

@@ -1,0 +1,23 @@
+{
+  "name": "Sidrería Cachopo Las Barricas",
+  "short_name": "Las Barricas",
+  "description": "Sidrería en Cartes (Cantabria): cachopo, sidra y cocina montañesa. Mejor cachopo de Cantabria 2023.",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0d0b09",
+  "theme_color": "#0d0b09",
+  "categories": ["food", "lifestyle"],
+  "icons": [
+    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Reservar mesa", "url": "/#reservar" },
+    { "name": "Ver la carta", "url": "/#carta" }
+  ]
+}

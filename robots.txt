@@ -1,0 +1,10 @@
+# Sidrería Cachopo Las Barricas
+User-agent: *
+Allow: /
+
+# Material de trabajo que no debería subirse al servidor (por si acaso)
+Disallow: /fotos-originales/
+Disallow: /scripts/
+Disallow: /index-anterior.html
+
+Sitemap: https://www.sidreriacachopolasbarricas.es/sitemap.xml

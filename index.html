@@ -1,698 +1,535 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="no-js">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sidrería Cachopo Las Barricas | Página oficial</title>
-  <meta name="description" content="Página oficial de Sidrería Cachopo Las Barricas en Cartes, Cantabria. Especialidad en cachopo, cocina regional y comida casera." />
-  <style>
-    :root {
-      --bg: #0f0f10;
-      --bg-soft: #17181b;
-      --card: #1e2024;
-      --text: #f5f5f5;
-      --muted: #b6b8be;
-      --accent: #d4a35f;
-      --accent-dark: #b88745;
-      --border: rgba(255,255,255,.08);
-      --max: 1120px;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: linear-gradient(180deg, #0f0f10 0%, #151619 100%);
-      color: var(--text);
-      line-height: 1.55;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      width: min(var(--max), calc(100% - 32px));
-      margin: 0 auto;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(10px);
-      background: rgba(15,15,16,.82);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 72px;
-    }
-
-    .brand {
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: .04em;
-    }
-
-    .brand span { color: var(--accent); }
-
-    .nav-links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-      color: var(--muted);
-      font-size: .95rem;
-    }
-
-    .nav-links a:hover,
-    .social a:hover,
-    .contact-card a:hover,
-    .menu-pdf-link:hover {
-      color: var(--accent);
-    }
-
-    .hero {
-      padding: 72px 0 40px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 28px;
-      align-items: stretch;
-    }
-
-    .hero-copy,
-    .hero-card,
-    .menu-block,
-    .contact-card {
-      background: rgba(255,255,255,.03);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      box-shadow: 0 10px 30px rgba(0,0,0,.18);
-    }
-
-    .hero-copy {
-      padding: 40px;
-      min-height: 420px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background:
-        linear-gradient(135deg, rgba(212,163,95,.12), transparent 40%),
-        rgba(255,255,255,.03);
-    }
-
-    .eyebrow {
-      color: var(--accent);
-      text-transform: uppercase;
-      font-size: .82rem;
-      letter-spacing: .14em;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    h1, h2, h3 { margin: 0 0 14px; }
-
-    h1 {
-      font-size: clamp(2.2rem, 4vw, 4.2rem);
-      line-height: 1.05;
-      max-width: 12ch;
-    }
-
-    .hero-copy p {
-      color: var(--muted);
-      max-width: 60ch;
-      font-size: 1.05rem;
-      margin: 0 0 26px;
-    }
-
-    .cta-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 0 18px;
-      border-radius: 12px;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      transition: .2s ease;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #151515;
-      border-color: transparent;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-dark);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .hero-card {
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .hero-image {
-      min-height: 250px;
-      background:
-        linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.45)),
-        url('images/barricas.jpg') center/cover;
-    }
-
-    .hero-info {
-      padding: 22px;
-      display: grid;
-      gap: 14px;
-      color: var(--muted);
-    }
-
-    .info-row strong {
-      display: block;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    section {
-      padding: 28px 0;
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-
-    .section-head p {
-      color: var(--muted);
-      margin: 0;
-      max-width: 60ch;
-    }
-
-    .menu-intro {
-      margin-bottom: 22px;
-    }
-
-    .menu-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .menu-pdf-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 46px;
-      padding: 0 16px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      color: var(--text);
-      font-weight: 700;
-      transition: .2s ease;
-    }
-
-    .menu-pdf-link:hover {
-      border-color: var(--accent);
-    }
-
-    .menu-grid {
-      column-count: 2;
-      column-gap: 18px;
-    }
-
-    .menu-block {
-      display: inline-block;
-      width: 100%;
-      margin: 0 0 18px;
-      padding: 22px;
-      vertical-align: top;
-      break-inside: avoid;
-      -webkit-column-break-inside: avoid;
-      page-break-inside: avoid;
-    }
-
-    .menu-block h3 {
-      color: var(--accent);
-      margin-bottom: 14px;
-      font-size: 1.15rem;
-    }
-
-    .menu-list {
-      display: grid;
-      gap: 12px;
-      padding: 0;
-      margin: 0;
-      list-style: none;
-    }
-
-    .menu-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: start;
-      gap: 16px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .menu-list li span {
-      color: var(--text);
-      display: block;
-    }
-
-    .menu-list li strong {
-      color: var(--accent);
-      white-space: nowrap;
-    }
-
-    .menu-note {
-      display: block;
-      color: var(--muted);
-      font-size: .9rem;
-      margin-top: 4px;
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: 1.1fr .9fr .9fr;
-      gap: 16px;
-    }
-
-    .gallery img {
-      width: 100%;
-      min-height: 220px;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      box-shadow: 0 10px 30px rgba(0,0,0,.18);
-      display: block;
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .contact-card {
-      padding: 24px;
-    }
-
-    .contact-card a {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .social {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-      color: var(--muted);
-    }
-
-    footer {
-      padding: 26px 0 40px;
-      color: var(--muted);
-      text-align: center;
-      font-size: .92rem;
-    }
-
-    @media (max-width: 920px) {
-      .hero-grid,
-      .gallery,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .menu-grid {
-        column-count: 1;
-      }
-
-      .hero-copy { min-height: auto; }
-
-      .nav {
-        padding: 12px 0;
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .gallery img {
-        min-height: 240px;
-      }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Las Barricas · Sidrería Cachopo en Cartes, Cantabria</title>
+  <meta name="description" content="Sidrería Cachopo Las Barricas en Cartes (Cantabria). Mejor cachopo de Cantabria 2023, sidra, cocina montañesa y mesas dentro de barricas. Reserva por WhatsApp o teléfono.">
+  <meta name="theme-color" content="#0d0b09">
+  <link rel="canonical" href="https://www.sidreriacachopolasbarricas.es/">
+  <link rel="alternate" hreflang="es" href="https://www.sidreriacachopolasbarricas.es/">
+  <link rel="alternate" hreflang="en" href="https://www.sidreriacachopolasbarricas.es/en/">
+  <link rel="alternate" hreflang="x-default" href="https://www.sidreriacachopolasbarricas.es/">
+  <meta property="og:type" content="restaurant">
+  <meta property="og:title" content="Las Barricas · Sidrería Cachopo en Cartes">
+  <meta property="og:description" content="Mejor cachopo de Cantabria 2023. Sidra, cocina montañesa y mesas dentro de barricas.">
+  <meta property="og:url" content="https://www.sidreriacachopolasbarricas.es/">
+  <meta property="og:image" content="https://www.sidreriacachopolasbarricas.es/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="assets/fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/webp" media="(orientation: portrait)" imagesrcset="assets/img/hero-movil-600.webp 600w, assets/img/hero-movil-900.webp 900w, assets/img/hero-movil-1200.webp 1200w" imagesizes="max(100vw, 57vh)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" media="(orientation: landscape)" imagesrcset="assets/img/hero-800.webp 800w, assets/img/hero-1400.webp 1400w, assets/img/hero-2200.webp 2200w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>(function(d){d.classList.replace('no-js','js');try{if(!sessionStorage.getItem('lb-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('show-loader')}catch(e){}})(document.documentElement);</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Sidrería Cachopo Las Barricas", "url": "https://www.sidreriacachopolasbarricas.es/", "image": ["https://www.sidreriacachopolasbarricas.es/assets/img/hero-1400.jpg", "https://www.sidreriacachopolasbarricas.es/assets/img/barricas-1400.jpg", "https://www.sidreriacachopolasbarricas.es/assets/img/jardin-1400.jpg"], "servesCuisine": ["Cocina cántabra", "Asturiana", "Cachopo", "Sidrería"], "priceRange": "€€", "telephone": "+34942808207", "address": {"@type": "PostalAddress", "streetAddress": "C. Camino Real, 34", "postalCode": "39311", "addressLocality": "Cartes", "addressRegion": "Cantabria", "addressCountry": "ES"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday", "Sunday", "Monday"], "opens": "12:00", "closes": "23:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "12:00", "closes": "17:00"}], "acceptsReservations": "True", "sameAs": ["https://www.instagram.com/sidreriacachopolasbarricas"], "award": "Mejor Cachopo de Cantabria 2023 — Concurso Internacional Mejor Cachopo del Mundo", "hasMenu": "https://www.sidreriacachopolasbarricas.es/docs/carta.pdf", "specialOpeningHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "12:00", "closes": "23:59", "validFrom": "2026-12-15", "validThrough": "2027-01-07"}]}</script>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <div class="brand">Sidrería Cachopo <span>Las Barricas</span></div>
-      <nav class="nav-links">
-        <a href="#inicio">Inicio</a>
-        <a href="#carta">Carta</a>
-        <a href="#galeria">Galería</a>
-        <a href="#contacto">Contacto</a>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"></div>
+
+  <!-- PRELOADER -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <svg class="loader__seal" viewBox="0 0 120 120">
+        <circle class="hoop" cx="60" cy="60" r="57" />
+        <circle class="hoop" cx="60" cy="60" r="50" />
+        <text x="60" y="73" text-anchor="middle">LB</text>
+      </svg>
+      <div class="loader__count"><span>000</span></div>
+    </div>
+    <div class="loader__curtain"></div>
+  </div>
+
+  <!-- CURSOR -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__ring"><span class="cursor__label">Ver</span></div>
+    <div class="cursor__dot"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="wrap header__in">
+      <a href="#inicio" class="brand" aria-label="Las Barricas, inicio">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><circle cx="20" cy="20" r="15.5"/><text x="20" y="25" text-anchor="middle">LB</text></svg>
+        <span class="brand__txt">
+          <span class="brand__name">Las <em>Barricas</em></span>
+          <span class="brand__sub">Sidrería · Cachopo</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#cachopos"><span data-t="Cachopos">Cachopos</span></a>
+        <a href="#carta"><span data-t="Carta">Carta</span></a>
+        <a href="#menus"><span data-t="Menús">Menús</span></a>
+        <a href="#espacios"><span data-t="Espacios">Espacios</span></a>
+        <a href="#visita"><span data-t="Visítanos">Visítanos</span></a>
       </nav>
+      <div class="header__end">
+        <nav class="lang" aria-label="Idioma"><a href="./" lang="es" hreflang="es" aria-current="true" aria-label="ES · Español">ES</a><span aria-hidden="true">/</span><a href="en/" lang="en" hreflang="en" aria-label="EN · English">EN</a></nav>
+        <span class="status" data-status><span class="status__dot"></span><span data-status-text>Horario</span></span>
+        <a href="#reservar" class="btn" data-magnetic>Reservar</a>
+        <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="overlay"><span></span><span></span></button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section class="hero" id="inicio">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow">Página oficial</div>
-          <h1>Sidrería Cachopo Las Barricas</h1>
-          <p>
-            Restaurante amplio en Cartes, Cantabria, especializado en cachopo, cocina regional y comida casera.
-            Un espacio pensado para disfrutar de platos con sabor de la tierra, grandes comedores y una terraza amplia para compartir en familia, con amigos o en celebraciones.
-          </p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="#contacto">Reservar / Contactar</a>
-            <a class="btn btn-secondary" href="#carta">Ver carta</a>
+  <div class="overlay" id="overlay">
+    <nav aria-label="Móvil">
+      <a href="#cachopos"><small>01</small>Cachopos</a>
+      <a href="#carta"><small>02</small>Carta</a>
+      <a href="#menus"><small>03</small>Menús</a>
+      <a href="#espacios"><small>04</small>Espacios</a>
+      <a href="#reservar"><small>05</small>Reservar</a>
+      <a href="#visita"><small>06</small>Visítanos</a>
+    </nav>
+    <div class="overlay__foot">
+      <span class="status" data-status style="display:inline-flex"><span class="status__dot"></span><span data-status-text>Horario</span></span>
+      <a href="tel:+34942808207">942 80 82 07</a>
+      <span>C. Camino Real, 34 · 39311 Cartes</span>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="inicio" aria-label="Portada">
+      <div class="hero__stage">
+        <div class="hero__media">
+          <picture>
+            <source media="(orientation: portrait)" type="image/webp" srcset="assets/img/hero-movil-600.webp 600w, assets/img/hero-movil-900.webp 900w, assets/img/hero-movil-1200.webp 1200w" sizes="max(100vw, 57vh)">
+            <source media="(orientation: portrait)" type="image/jpeg" srcset="assets/img/hero-movil-600.jpg 600w, assets/img/hero-movil-900.jpg 900w, assets/img/hero-movil-1200.jpg 1200w" sizes="max(100vw, 57vh)">
+            <source type="image/webp" srcset="assets/img/hero-800.webp 800w, assets/img/hero-1400.webp 1400w, assets/img/hero-2200.webp 2200w" sizes="100vw">
+            <img src="assets/img/hero-1400.jpg" srcset="assets/img/hero-800.jpg 800w, assets/img/hero-1400.jpg 1400w, assets/img/hero-2200.jpg 2200w" sizes="100vw" alt="Terraza de Las Barricas de noche, con luces cálidas y un reno iluminado" fetchpriority="high">
+          </picture>
+        </div>
+        <div class="hero__ring" aria-hidden="true"></div>
+
+        <h1 class="hero__title">
+          <span class="l1">Sidrería Cachopo</span>
+          <span class="l2">Las Barricas</span>
+        </h1>
+
+        <div class="hero__top">
+          <div class="wrap">
+            <p class="hero__meta"><b>Cartes</b> · Cantabria</p>
+            <p class="hero__meta">Sidra · Cachopo · Cocina montañesa</p>
           </div>
         </div>
 
-        <div class="hero-card">
-          <div class="hero-image"></div>
-          <div class="hero-info">
-            <div class="info-row">
-              <strong>Dirección</strong>
-              <span>C. Cam. Real, 34, 39311 Cartes, Cantabria</span>
+        <div class="hero__bottom">
+          <div class="wrap">
+            <div>
+              <p class="hero__desc">Piedra, madera y luz cálida en Cartes. <strong>El mejor cachopo de Cantabria</strong>, dentro o bajo las estrellas.</p>
+              <div class="hero__ctas">
+                <a href="#reservar" class="btn" data-magnetic>Reservar mesa
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                <a href="#carta" class="btn btn--ghost" data-magnetic>Ver la carta</a>
+              </div>
             </div>
-            <div class="info-row">
-              <strong>Horario</strong>
-              <span>Jueves 12:00–17:00 · Viernes a lunes 12:00–23:30 · Martes y miércoles cerrado</span>
-            </div>
-            <div class="info-row">
-              <strong>Teléfono</strong>
-              <span>942 80 82 07</span>
-            </div>
-            <div class="info-row">
-              <strong>Especialidad</strong>
-              <span>Cachopo, cocina regional y comida casera</span>
+            <div class="hero__cue" aria-hidden="true"><i></i>Desliza</div>
+            <div class="hero__award">
+              <p>Concurso Internacional<br>Mejor Cachopo del Mundo<b>Mejor de Cantabria · 2023</b></p>
+              <svg class="medal" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#c6a15b"/><circle cx="32" cy="32" r="24" fill="none" stroke="#c6a15b" stroke-dasharray="1.5 3"/><text x="32" y="37" text-anchor="middle" font-family="Bodoni Moda, serif" font-style="italic" font-size="15" fill="#f2ebdd">2023</text></svg>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="carta">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">Carta</div>
-            <h2>Nuestra carta</h2>
-          </div>
-          <p>
-            Consulta una selección amplia de platos, menús y bodega de Sidrería Cachopo Las Barricas.
-          </p>
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Cachopo<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L10 5 5 10 0 5z" fill="currentColor"/></svg><i>Sidra escanciada</i><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L10 5 5 10 0 5z" fill="currentColor"/></svg>Cocina montañesa<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L10 5 5 10 0 5z" fill="currentColor"/></svg><i>Las Barricas</i><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L10 5 5 10 0 5z" fill="currentColor"/></svg>Bodega<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L10 5 5 10 0 5z" fill="currentColor"/></svg><i>Terraza</i><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L10 5 5 10 0 5z" fill="currentColor"/></svg></span><span>Cachopo<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L10 5 5 10 0 5z" fill="currentColor"/></svg><i>Sidra escanciada</i><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L10 5 5 10 0 5z" fill="currentColor"/></svg>Cocina montañesa<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L10 5 5 10 0 5z" fill="currentColor"/></svg><i>Las Barricas</i><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L10 5 5 10 0 5z" fill="currentColor"/></svg>Bodega<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L10 5 5 10 0 5z" fill="currentColor"/></svg><i>Terraza</i><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L10 5 5 10 0 5z" fill="currentColor"/></svg></span>
+      </div>
+    </div>
+
+    <!-- MANIFESTO -->
+    <section class="manifesto" aria-labelledby="m-k">
+      <div class="wrap">
+        <div class="manifesto__grid">
+          <p class="kicker" id="m-k">La casa</p>
+          <p class="manifesto__text" data-words>Una sidrería de piedra y madera en el corazón de Cartes. Aquí el cachopo se hace como manda la tradición, la sidra se escancia sin prisa y la mesa, si quieres, <em>está dentro de una barrica.</em></p>
         </div>
-
-        <div class="menu-intro">
-          <p>
-            También puedes abrir la carta completa en PDF con el formato original del restaurante.
-          </p>
-          <div class="menu-actions">
-            <a class="menu-pdf-link" href="docs/carta.pdf" target="_blank" rel="noopener noreferrer">Ver carta en PDF</a>
-          </div>
-        </div>
-
-        <div class="menu-grid">
-          <article class="menu-block">
-            <h3>Menús</h3>
-            <ul class="menu-list">
-              <li>
-                <span>
-                  Menú fin de semana
-                  <span class="menu-note">
-                    Primer plato a elegir entre ensaladilla rusa con pulpo y gambas, risotto de marisco, fabada asturiana, puding de pescado, tabla de lacón y pulpo, entremeses fríos y calientes o ensalada de queso de cabra, frutos secos y jamón.
-                  </span>
-                  <span class="menu-note">
-                    Segundo plato a elegir entre cachopín de jamón y queso, carrilleras en salsa, entrecot con patatinas y pimientos, chuletillas de lechazo, pulpo a la plancha con parmentier, chipirones encebollados o merluza rellena en salsa.
-                  </span>
-                  <span class="menu-note">
-                    Bodega: agua, vino y casera. Postre casero o helado.
-                  </span>
-                </span>
-                <strong>30 €</strong>
-              </li>
-
-              <li>
-                <span>
-                  Menú nº1
-                  <span class="menu-note">
-                    Puding de merluza y gambas, croquetas caseras, cachopo para 2 personas, postre casero o helado.
-                  </span>
-                  <span class="menu-note">
-                    Bebida: botella de sidra, de vino o agua. Mínimo 2 personas.
-                  </span>
-                </span>
-                <strong>50 €</strong>
-              </li>
-
-              <li>
-                <span>
-                  Menú nº2
-                  <span class="menu-note">
-                    Tabla de tortos, chorizo a la sidra, cachopo para 2 personas, postre casero o helado.
-                  </span>
-                  <span class="menu-note">
-                    Bebida: botella de sidra, de vino o agua. Mínimo 2 personas.
-                  </span>
-                </span>
-                <strong>56 €</strong>
-              </li>
-
-              <li>
-                <span>
-                  Menú nº3
-                  <span class="menu-note">
-                    Puding de merluza y gambas, chorizo a la sidra, chuletón de 1 kg, postre casero o helado.
-                  </span>
-                  <span class="menu-note">
-                    Bebida: botella de sidra, de vino o agua. Para 2 personas.
-                  </span>
-                </span>
-                <strong>66 €</strong>
-              </li>
-
-              <li>
-                <span>
-                  Menú nº4 · Tabla de cachopos
-                  <span class="menu-note">
-                    Ensalada de queso de cabra y jamón, croquetas caseras, tabla de cachopos y tabla de postres.
-                  </span>
-                  <span class="menu-note">
-                    La tabla de cachopos incluye: cachopo de jamón y queso, cachopo ganador, cachopo de cecina y queso de cabra y cachopo de cecina y queso cabrales.
-                  </span>
-                  <span class="menu-note">
-                    Bebida: 1 botella de Rioja, 1 botella de agua y 1 botella de gaseosa. Para 4 personas.
-                  </span>
-                </span>
-                <strong>130 €</strong>
-              </li>
-            </ul>
-          </article>
-
-          <article class="menu-block">
-            <h3>Cachopos</h3>
-            <ul class="menu-list">
-              <li><span>Cecina y queso de cabra</span><strong>23 €</strong></li>
-              <li><span>Foie y cebolla caramelizada</span><strong>23 €</strong></li>
-              <li><span>Cecina y queso cabrales</span><strong>23 €</strong></li>
-              <li><span>Jamón serrano y queso</span><strong>23 €</strong></li>
-              <li><span>Especial celíacos</span><strong>23 €</strong></li>
-              <li><span>Cachopo campeón de Cantabria</span><strong>25 €</strong></li>
-            </ul>
-          </article>
-
-          <article class="menu-block">
-            <h3>Raciones</h3>
-            <ul class="menu-list">
-              <li><span>Queso de Tresviso</span><strong>12 €</strong></li>
-              <li><span>Tabla de quesos</span><strong>16 €</strong></li>
-              <li><span>Rabas</span><strong>12 €</strong></li>
-              <li><span>Croquetas caseras</span><strong>9,50 €</strong></li>
-              <li><span>Torreznos de Soria</span><strong>12 €</strong></li>
-              <li><span>Chorizo a la sidra</span><strong>10 €</strong></li>
-              <li><span>Puding de merluza y gambas</span><strong>12 €</strong></li>
-              <li><span>Chipirones encebollados</span><strong>14,50 €</strong></li>
-              <li><span>Patatas cabrales o alioli</span><strong>8 €</strong></li>
-              <li><span>Morcilla encebollada</span><strong>10,50 €</strong></li>
-              <li><span>Alitas de pollo</span><strong>10 €</strong></li>
-              <li><span>Albóndigas</span><strong>12 €</strong></li>
-              <li><span>Pan</span><strong>1,40 €</strong></li>
-            </ul>
-          </article>
-
-          <article class="menu-block">
-            <h3>Platos de cuchara</h3>
-            <ul class="menu-list">
-              <li><span>Fabada asturiana</span><strong>12 €</strong></li>
-              <li><span>Cocido montañés</span><strong>12 €</strong></li>
-            </ul>
-          </article>
-
-          <article class="menu-block">
-            <h3>Ensaladas</h3>
-            <ul class="menu-list">
-              <li><span>Ensalada de ventresca y pimientos</span><strong>13,50 €</strong></li>
-              <li><span>Ensalada de queso de cabra y jamón</span><strong>12 €</strong></li>
-            </ul>
-          </article>
-
-          <article class="menu-block">
-            <h3>Sartenucas</h3>
-            <ul class="menu-list">
-              <li><span>Blanco y rojo</span><strong>13 €</strong></li>
-              <li><span>Marea negra</span><strong>13 €</strong></li>
-              <li><span>Del mar</span><strong>13 €</strong></li>
-              <li><span>Redonda</span><strong>13 €</strong></li>
-              <li><span>Montañesa</span><strong>13 €</strong></li>
-            </ul>
-          </article>
-
-          <article class="menu-block">
-            <h3>Carnes</h3>
-            <ul class="menu-list">
-              <li><span>Taco sobre crema cabrales</span><strong>17,50 €</strong></li>
-              <li><span>Carrilleras</span><strong>16 €</strong></li>
-              <li><span>Entrecot</span><strong>17 €</strong></li>
-              <li><span>Chuletón</span><strong>40 €/kg</strong></li>
-            </ul>
-          </article>
-
-          <article class="menu-block">
-            <h3>Pescados y pulpo</h3>
-            <ul class="menu-list">
-              <li><span>Merluza rellena</span><strong>17 €</strong></li>
-              <li><span>Chipirones encebollados</span><strong>14,50 €</strong></li>
-              <li><span>Pulpo a la gallega</span><strong>17 €</strong></li>
-            </ul>
-          </article>
-
-          <article class="menu-block">
-            <h3>Pizzas</h3>
-            <ul class="menu-list">
-              <li><span>Pizza York</span><strong>11 €</strong></li>
-              <li><span>Pizza 4 quesos</span><strong>11 €</strong></li>
-            </ul>
-          </article>
-
-          <article class="menu-block">
-            <h3>Bodega</h3>
-            <ul class="menu-list">
-              <li><span>Riojas crianzas</span><strong>14 € - 20 €</strong></li>
-              <li><span>Reservas</span><strong>20 € - 26 €</strong></li>
-              <li><span>Riberas del Duero</span><strong>15 € - 18 €</strong></li>
-              <li><span>Blancos</span><strong>12 € - 14 €</strong></li>
-              <li><span>Rosados</span><strong>12 €</strong></li>
-              <li><span>Sidra Viuda de Angelón</span><strong>4,50 €</strong></li>
-              <li><span>Jarra de sangría de vino</span><strong>13 €</strong></li>
-              <li><span>Jarra de sangría de sidra</span><strong>13 €</strong></li>
-              <li><span>Jarra de cerveza</span><strong>13 €</strong></li>
-            </ul>
-          </article>
+        <div class="manifesto__stats">
+          <div class="stat" data-reveal><div class="stat__n"><span data-count="2023">2023</span></div><p class="stat__l">Mejor cachopo de Cantabria · Concurso Internacional</p></div>
+          <div class="stat" data-reveal><div class="stat__n"><span data-count="6">6</span><small>cachopos</small></div><p class="stat__l">De la casa, con patatas y ensalada. Uno, para celíacos</p></div>
+          <div class="stat" data-reveal><div class="stat__n"><span data-count="3">3</span><small>espacios</small></div><p class="stat__l">Las barricas, el comedor y una terraza ajardinada</p></div>
+          <div class="stat" data-reveal><div class="stat__n"><span data-count="5">5</span><small>menús</small></div><p class="stat__l">Para compartir, del menú de fin de semana al Tablonazo</p></div>
         </div>
       </div>
     </section>
 
-    <section id="galeria">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">Galería</div>
-            <h2>Ambiente del restaurante</h2>
-          </div>
-          <p>
-            Conoce algunos espacios de Sidrería Cachopo Las Barricas: decoración, comedor interior y terraza.
-          </p>
+    <!-- CAMPEÓN -->
+    <section class="champ" aria-labelledby="champ-t">
+      <div class="wrap champ__grid">
+        <div class="champ__seals" data-reveal="fade">
+          <div class="seal seal--big">
+  <svg viewBox="0 0 400 400" aria-hidden="true">
+    <circle cx="200" cy="200" r="198" fill="none" stroke="rgba(227,197,135,.5)"/>
+    <circle cx="200" cy="200" r="146" fill="rgba(13,11,9,.35)" stroke="rgba(227,197,135,.35)"/>
+    <g class="seal__ring"><defs><path id="rp168" d="M200,200 m-168,0 a168,168 0 1,1 336,0 a168,168 0 1,1 -336,0"/></defs><text font-size="13"><textPath href="#rp168" textLength="1049" lengthAdjust="spacing">Concurso Internacional · Mejor Cachopo del Mundo · Cartes · Cantabria · </textPath></text></g>
+  </svg>
+  <div class="seal__core"><span class="seal__what">Mejor cachopo de</span><span class="seal__year">Cantabria</span><span class="seal__what">· 2023 ·</span></div>
+</div><div class="seal seal--small">
+  <svg viewBox="0 0 400 400" aria-hidden="true">
+    <circle cx="200" cy="200" r="196" fill="none" stroke="rgba(227,197,135,.6)"/>
+    <g class="seal__ring"><defs><path id="rp160" d="M200,200 m-160,0 a160,160 0 1,1 320,0 a160,160 0 1,1 -320,0"/></defs><text font-size="22"><textPath href="#rp160" textLength="999" lengthAdjust="spacing">Finalista · Mejor Cachopo Resto de España · 2023 · </textPath></text></g>
+  </svg>
+  <div class="seal__core"><span class="seal__what">Finalista</span><span class="seal__year">España</span><span class="seal__what">2023</span></div>
+</div>
         </div>
-
-        <div class="gallery">
-          <img src="images/barricas.jpg" alt="Barricas decorativas del restaurante" />
-          <img src="images/comedor.jpg" alt="Comedor interior de Sidrería Cachopo Las Barricas" />
-          <img src="images/terraza.jpg" alt="Terraza de Sidrería Cachopo Las Barricas" />
+        <div class="champ__body">
+          <p class="kicker">Nº 9 · La firma de la casa</p>
+          <h2 class="display" id="champ-t"><span class="line-mask"><span>El cachopo</span></span><span class="line-mask"><span><em>campeón</em></span></span></h2>
+          <p class="lede" style="color:rgba(242,235,221,.75)">Premiado como el Mejor Cachopo de Cantabria en el Concurso Internacional Mejor Cachopo del Mundo 2023, y finalista en la categoría Mejor Cachopo Resto de España.</p>
+          <div class="champ__dish" data-reveal>
+            <span class="champ__no">Nº 9</span>
+            <span class="champ__name">Cachopo Campeón de Cantabria</span>
+            <span class="champ__price">25 €</span>
+            <ul class="champ__ing-list" aria-label="Ingredientes">
+              <li class="chip">Jamón</li><li class="chip">Queso</li><li class="chip">Cebolla caramelizada</li><li class="chip">Queso de las Garmillas</li>
+            </ul>
+          </div>
+          <p class="champ__src">Fuente: Concurso Internacional Mejor Cachopo del Mundo · guiacachopo.com</p>
         </div>
       </div>
     </section>
 
-    <section id="contacto">
-      <div class="container">
-        <div class="section-head">
+    <!-- CACHOPOS -->
+    <section class="cachopos" id="cachopos" aria-labelledby="cach-t">
+      <div class="cachopos__pin">
+        <div class="wrap cachopos__head">
           <div>
-            <div class="eyebrow">Contacto</div>
-            <h2>Información del restaurante</h2>
+            <p class="kicker">La especialidad</p>
+            <h2 class="display" id="cach-t"><span class="line-mask"><span>Nuestros</span></span><span class="line-mask"><span><em>cachopos</em></span></span></h2>
           </div>
-          <p>
-            Contacta fácilmente con Sidrería Cachopo Las Barricas para reservas, consultas o para encontrar cómo llegar.
-          </p>
+          <p class="cachopos__note">Todos acompañados de patatas y ensalada. Pensados para compartir.</p>
+        </div>
+        <div class="cachopos__scroller">
+          <div class="cachopos__track">
+            <div class="cc cc--intro"><p>Dos filetes de ternera, un relleno generoso y un empanado crujiente, dorado al momento.</p><span>Desliza →</span></div>
+            <article class="cc" data-tilt><div class="cc__no"><small>Nº</small>1</div><h3 class="cc__name">Cecina y queso de cabra</h3><div class="cc__foot"><span class="cc__tag">Con patatas y ensalada</span><span class="cc__price">25 €</span></div></article>
+            <article class="cc" data-tilt><div class="cc__no"><small>Nº</small>2</div><h3 class="cc__name">Foie y cebolla caramelizada</h3><div class="cc__foot"><span class="cc__tag">Con patatas y ensalada</span><span class="cc__price">25 €</span></div></article>
+            <article class="cc" data-tilt><div class="cc__no"><small>Nº</small>3</div><h3 class="cc__name">Cecina y queso de cabrales</h3><div class="cc__foot"><span class="cc__tag">Con patatas y ensalada</span><span class="cc__price">25 €</span></div></article>
+            <article class="cc" data-tilt><div class="cc__no"><small>Nº</small>6</div><h3 class="cc__name">Jamón serrano y queso</h3><div class="cc__foot"><span class="cc__tag">Con patatas y ensalada</span><span class="cc__price">25 €</span></div></article>
+            <article class="cc" data-tilt><div class="cc__no"><small>Nº</small>8</div><h3 class="cc__name">Especial celíacos</h3><div class="cc__foot"><span class="cc__tag">Sin gluten</span><span class="cc__price">25 €</span></div></article>
+            <article class="cc cc--gold" data-tilt><svg class="cc__badge" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="none" stroke="#c6a15b"/><circle cx="30" cy="30" r="23" fill="none" stroke="#c6a15b" stroke-dasharray="2 3"/><text x="30" y="35" text-anchor="middle" font-family="Bodoni Moda, serif" font-style="italic" font-size="14" fill="#e3c587">2023</text></svg><div class="cc__no"><small>Nº</small>9</div><h3 class="cc__name">Campeón de Cantabria</h3><div class="cc__foot"><span class="cc__tag">Premiado 2023</span><span class="cc__price">25 €</span></div></article>
+          </div>
+        </div>
+        <div class="wrap"><div class="cachopos__progress" aria-hidden="true"><i></i></div></div>
+      </div>
+    </section>
+
+    <!-- CARTA (banner al PDF) -->
+    <section class="carta carta--banner" id="carta" aria-labelledby="carta-t">
+      <div class="wrap">
+        <div class="menu-banner" data-reveal>
+          <div class="menu-banner__text">
+            <p class="kicker">La carta</p>
+            <h2 class="display" id="carta-t"><span class="line-mask"><span>Cocina de</span></span><span class="line-mask"><span><em>siempre</em></span></span></h2>
+            <p class="lede">Raciones, cachopos, sartenucas, carnes, pescados y bodega. Ábrela en PDF, también desde el móvil.</p>
+            <span class="btn btn--dark menu-banner__btn" aria-hidden="true">Abrir la carta
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          </div>
+          <div class="menu-banner__art" aria-hidden="true">
+            <img class="sheet sheet--1" src="assets/img/carta-raciones.webp" alt="" width="560" height="725" loading="lazy" decoding="async">
+            <img class="sheet sheet--2" src="assets/img/carta-cachopos.webp" alt="" width="560" height="725" loading="lazy" decoding="async">
+            <img class="sheet sheet--3" src="assets/img/carta-portada.webp" alt="" width="560" height="725" loading="lazy" decoding="async">
+          </div>
+          <a class="menu-banner__link" href="docs/carta.pdf" target="_blank" rel="noopener" data-cursor="view">Abrir la carta en PDF</a>
         </div>
 
-        <div class="contact-grid">
-          <div class="contact-card">
-            <h3>Datos básicos</h3>
-            <p><strong>Nombre:</strong> Sidrería Cachopo Las Barricas</p>
-            <p>
-              <strong>Dirección:</strong>
-              <a href="https://www.google.com/maps/search/?api=1&query=C.+Cam.+Real,+34,+39311+Cartes,+Cantabria" target="_blank" rel="noopener noreferrer">
-                C. Cam. Real, 34, 39311 Cartes, Cantabria
-              </a>
-            </p>
-            <p>
-              <strong>Teléfono:</strong>
-              <a href="tel:+34942808207">942 80 82 07</a>
-            </p>
-            <p>
-              <strong>WhatsApp:</strong>
-              <a href="https://wa.me/34670432639" target="_blank" rel="noopener noreferrer">670 43 26 39</a>
-            </p>
-            <p><strong>Horario:</strong> Jueves 12:00–17:00 · Viernes a lunes 12:00–23:30 · Martes y miércoles cerrado</p>
-          </div>
+        <div class="carta__foot">
+          <p class="eco">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 8h16l-1.5 12h-13z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg>
+            <span>¿Te sobra comida? Disponemos de recipientes para llevar: táper 0,50 € y bolsa 0,20 € (Ley 7/2022). También puedes traer los tuyos.</span>
+          </p>
+          <p>Consulta alérgenos con nuestro equipo.</p>
+        </div>
+      </div>
+    </section>
 
-          <div class="contact-card">
-            <h3>Reservas y redes</h3>
-            <p>Canales disponibles:</p>
-            <div class="social">
-              <a href="tel:+34942808207">Llamar</a>
-              <a href="https://wa.me/34670432639" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-              <a href="https://www.instagram.com/sidreriacachopolasbarricas" target="_blank" rel="noopener noreferrer">Instagram</a>
-              <a href="https://www.google.com/maps/search/?api=1&query=C.+Cam.+Real,+34,+39311+Cartes,+Cantabria" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+    <!-- MENÚS -->
+    <section class="menus" id="menus" aria-labelledby="menus-t">
+      <div class="wrap">
+        <div class="menus__head">
+          <div>
+            <p class="kicker">Para compartir</p>
+            <h2 class="display" id="menus-t"><span class="line-mask"><span>Menús de</span></span><span class="line-mask"><span><em>la casa</em></span></span></h2>
+          </div>
+          <p class="lede">Para dos, para cuatro o para el fin de semana. Pulsa en cada menú para ver qué incluye.</p>
+        </div>
+        <div class="menus__list">
+          <div class="mn is-open" data-reveal><button class="mn__head" aria-expanded="true" aria-controls="mn-0"><span class="mn__idx">01</span><span class="mn__name">Menú Nº 1</span><span class="mn__for">2 personas</span><span class="mn__price">55 €<i class="mn__toggle" aria-hidden="true"></i></span></button><div class="mn__body" id="mn-0"><div><div class="mn__courses"><div class="course"><h3>Entrantes</h3><ul><li>Puding de merluza y gambas</li><li>Croquetas caseras</li></ul></div><div class="course"><h3>Principal</h3><ul><li>Cachopo para dos personas</li></ul></div><div class="course"><h3>Postre</h3><ul><li>Postre casero o helado</li></ul></div><div class="course"><h3>Bebida</h3><ul><li>Botella de sidra, de vino o agua</li></ul></div></div></div></div></div>
+          <div class="mn" data-reveal><button class="mn__head" aria-expanded="false" aria-controls="mn-1"><span class="mn__idx">02</span><span class="mn__name">Menú Nº 2</span><span class="mn__for">2 personas</span><span class="mn__price">60 €<i class="mn__toggle" aria-hidden="true"></i></span></button><div class="mn__body" id="mn-1"><div><div class="mn__courses"><div class="course"><h3>Entrantes</h3><ul><li>Tabla de tortos</li><li>Chorizo a la sidra</li></ul></div><div class="course"><h3>Principal</h3><ul><li>Cachopo para dos personas</li></ul></div><div class="course"><h3>Postre</h3><ul><li>Postre casero o helado</li></ul></div><div class="course"><h3>Bebida</h3><ul><li>Botella de sidra, de vino o agua</li></ul></div></div></div></div></div>
+          <div class="mn" data-reveal><button class="mn__head" aria-expanded="false" aria-controls="mn-2"><span class="mn__idx">03</span><span class="mn__name">Tabla de cachopos</span><span class="mn__for">4 personas · Menú Nº 3</span><span class="mn__price">140 €<i class="mn__toggle" aria-hidden="true"></i></span></button><div class="mn__body" id="mn-2"><div><div class="mn__courses"><div class="course"><h3>Entrantes</h3><ul><li>Ensalada de queso de cabra y jamón</li><li>Croquetas caseras</li></ul></div><div class="course"><h3>Tabla de cachopos</h3><ul><li>Jamón y queso</li><li>Ganador</li><li>Cebolla y cabrales</li></ul></div><div class="course"><h3>Postre</h3><ul><li>Tabla de postres</li></ul></div><div class="course"><h3>Bebida</h3><ul><li>1 botella de Rioja, 1 de agua y 1 de sidra</li></ul></div></div></div></div></div>
+          <div class="mn" data-reveal><button class="mn__head" aria-expanded="false" aria-controls="mn-3"><span class="mn__idx">04</span><span class="mn__name">Tablonazo Las Barricas</span><span class="mn__for">4 personas · Menú Nº 4</span><span class="mn__price">69 €<i class="mn__toggle" aria-hidden="true"></i></span></button><div class="mn__body" id="mn-3"><div><div class="mn__courses mn__courses--feature"><div class="course"><h3>En la tabla</h3><ul class="course__cols"><li>1 cachopo de jamón y queso</li><li>2 hamburguesas: la Torreona y la Señorial</li><li>Un sándwich especial</li><li>4 huevos</li><li>Croquetas</li><li>Nuggets</li><li>Pimientos rojos y verdes</li><li>Patatonas</li></ul></div><picture class="mn__img"><img src="assets/img/tablonazo.webp" alt="El Tablonazo: tabla de madera con cachopo, hamburguesas, sándwiches, huevos fritos, croquetas, pimientos y patatas" width="593" height="955" loading="lazy" decoding="async"></picture></div></div></div></div>
+          <div class="mn" data-reveal><button class="mn__head" aria-expanded="false" aria-controls="mn-4"><span class="mn__idx">05</span><span class="mn__name">Menú fin de semana</span><span class="mn__for">Por persona · Menú Nº 5</span><span class="mn__price">30 €<i class="mn__toggle" aria-hidden="true"></i></span></button><div class="mn__body" id="mn-4"><div><div class="mn__courses"><div class="course"><h3>Primero, a elegir</h3><ul><li>Ensaladilla rusa con pulpo y gambas</li><li>Fabada asturiana</li><li>Puding de pescado</li><li>Entremeses fríos y calientes</li><li>Ensalada de queso de cabra y jamón</li></ul></div><div class="course"><h3>Segundo, a elegir</h3><ul><li>Cachopín de jamón y queso</li><li>Carrilleras en salsa</li><li>Entrecot con patatinas y pimientos</li><li>Pulpo a la plancha con parmentier</li><li>Chipirones encebollados</li><li>Merluza rellena en salsa</li></ul></div><div class="course"><h3>Bodega</h3><ul><li>Agua, vino y casera</li></ul></div><div class="course"><h3>Postre</h3><ul><li>Postre casero o helado</li></ul></div></div></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESPACIOS -->
+    <section class="spaces" id="espacios" aria-labelledby="sp-t">
+      <div class="wrap">
+        <div class="spaces__head">
+          <div>
+            <p class="kicker">Los espacios</p>
+            <h2 class="display" id="sp-t"><span class="line-mask"><span>Tres maneras</span></span><span class="line-mask"><span>de <em>quedarse</em></span></span></h2>
+          </div>
+          <p class="lede">Grandes comedores y una terraza amplia. Para una cena tranquila, una comida de domingo o una celebración.</p>
+        </div>
+        <div class="stack">
+          <article class="space">
+            <a class="space__img" href="assets/img/barricas-2200.jpg" data-lightbox data-cursor="view" data-caption="Las barricas">
+              <picture><source type="image/webp" srcset="assets/img/barricas-800.webp 800w, assets/img/barricas-1400.webp 1400w, assets/img/barricas-2200.webp 2200w" sizes="(max-width: 760px) calc(100vw - 40px), min(900px, 60vw)"><img src="assets/img/barricas-1400.jpg" srcset="assets/img/barricas-800.jpg 800w, assets/img/barricas-1400.jpg 1400w, assets/img/barricas-2200.jpg 2200w" sizes="(max-width: 760px) calc(100vw - 40px), min(900px, 60vw)" alt="Mesas para comer dentro de barricas gigantes de madera" loading="lazy" decoding="async"></picture>
+            </a>
+            <div class="space__body">
+              <p class="space__no">01 <span>Comer dentro</span></p>
+              <div>
+                <h3 class="space__title">Las <em>barricas</em></h3>
+                <p class="space__txt">Mesas dentro de barricas de madera, entre muros de piedra. La mesa más pedida de la casa: resérvala con antelación.</p>
+              </div>
+              <a href="#reservar" class="link-u" data-zone="Barrica">Reservar una barrica →</a>
             </div>
-            <p style="margin-top:16px;">
-              Para reservas o consultas, puedes llamar por teléfono, escribir por WhatsApp o visitar el perfil de Instagram del restaurante.
-            </p>
+          </article>
+          <article class="space">
+            <a class="space__img" href="assets/img/comedor-2200.jpg" data-lightbox data-cursor="view" data-caption="El comedor">
+              <picture><source type="image/webp" srcset="assets/img/comedor-800.webp 800w, assets/img/comedor-1400.webp 1400w, assets/img/comedor-2200.webp 2200w" sizes="(max-width: 760px) calc(100vw - 40px), min(900px, 60vw)"><img src="assets/img/comedor-1400.jpg" srcset="assets/img/comedor-800.jpg 800w, assets/img/comedor-1400.jpg 1400w, assets/img/comedor-2200.jpg 2200w" sizes="(max-width: 760px) calc(100vw - 40px), min(900px, 60vw)" alt="Comedor amplio con mesas vestidas en burdeos" loading="lazy" decoding="async"></picture>
+            </a>
+            <div class="space__body">
+              <p class="space__no">02 <span>Grupos y celebraciones</span></p>
+              <div>
+                <h3 class="space__title">El <em>comedor</em></h3>
+                <p class="space__txt">Un espacio amplio y luminoso para grupos, familias y celebraciones, con las mesas vestidas de burdeos.</p>
+              </div>
+              <a href="#reservar" class="link-u" data-zone="Comedor">Reservar en el comedor →</a>
+            </div>
+          </article>
+          <article class="space">
+            <a class="space__img" href="assets/img/terraza-2200.jpg" data-lightbox data-cursor="view" data-caption="La terraza">
+              <picture><source type="image/webp" srcset="assets/img/terraza-800.webp 800w, assets/img/terraza-1400.webp 1400w, assets/img/terraza-2200.webp 2200w" sizes="(max-width: 760px) calc(100vw - 40px), min(900px, 60vw)"><img src="assets/img/terraza-1400.jpg" srcset="assets/img/terraza-800.jpg 800w, assets/img/terraza-1400.jpg 1400w, assets/img/terraza-2200.jpg 2200w" sizes="(max-width: 760px) calc(100vw - 40px), min(900px, 60vw)" alt="Terraza ajardinada de noche, con mesas, césped y luces cálidas" loading="lazy" decoding="async"></picture>
+            </a>
+            <div class="space__body">
+              <p class="space__no">03 <span>Al aire libre</span></p>
+              <div>
+                <h3 class="space__title">La <em>terraza</em></h3>
+                <p class="space__txt">Jardín, árboles y césped. De día, sombra para las comidas largas; de noche, luces cálidas entre las mesas.</p>
+              </div>
+              <a href="#reservar" class="link-u" data-zone="Terraza">Reservar en terraza →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- NAVIDAD · se oculta sola después de la fecha de data-season-until -->
+    <section class="season" id="navidad" data-season-until="2027-01-07" aria-labelledby="nav-t">
+      <div class="wrap">
+        <div class="season__head">
+          <div>
+            <p class="kicker">Diciembre en Cartes</p>
+            <h2 class="display" id="nav-t"><span class="line-mask"><span>Navidad en</span></span><span class="line-mask"><span><em>Las Barricas</em></span></span></h2>
+          </div>
+          <div>
+            <p class="lede">El jardín se enciende. Ven a comer, pasea por el Jardín de Carmen y llévate tu foto del photocall.</p>
+            <p class="season__hours"><span class="status__dot" aria-hidden="true"></span>Hasta el 7 de enero, abiertos todos los días de 12:00 a 00:00</p>
+          </div>
+        </div>
+        <div class="season__grid">
+          <a class="season__item season__item--big" href="assets/img/jardin-2200.jpg" data-lightbox data-cursor="view" data-caption="El Jardín de Carmen" data-reveal>
+            <picture><source type="image/webp" srcset="assets/img/jardin-800.webp 800w, assets/img/jardin-1400.webp 1400w, assets/img/jardin-2200.webp 2200w" sizes="(max-width: 760px) calc(100vw - 40px), 62vw"><img src="assets/img/jardin-1400.jpg" srcset="assets/img/jardin-800.jpg 800w, assets/img/jardin-1400.jpg 1400w, assets/img/jardin-2200.jpg 2200w" sizes="(max-width: 760px) calc(100vw - 40px), 62vw" alt="El Jardín de Carmen de noche: renos iluminados, abetos y luces cálidas sobre la fachada de piedra" loading="lazy" decoding="async"></picture>
+            <span class="season__cap">El Jardín de Carmen</span>
+          </a>
+          <a class="season__item" href="assets/img/photocall-2200.jpg" data-lightbox data-cursor="view" data-caption="El photocall" data-reveal>
+            <picture><source type="image/webp" srcset="assets/img/photocall-800.webp 800w, assets/img/photocall-1400.webp 1400w, assets/img/photocall-2200.webp 2200w" sizes="(max-width: 760px) calc(100vw - 40px), 34vw"><img src="assets/img/photocall-800.jpg" srcset="assets/img/photocall-800.jpg 800w, assets/img/photocall-1400.jpg 1400w, assets/img/photocall-2200.jpg 2200w" sizes="(max-width: 760px) calc(100vw - 40px), 34vw" alt="Photocall navideño con banco, farola dorada y el cartel «Si vas a besarme, que sea aquí»" loading="lazy" decoding="async"></picture>
+            <span class="season__cap">El photocall</span>
+          </a>
+          <div class="season__note" data-reveal>
+            <p class="season__quote">«Si vas a besarme, <em>que sea aquí</em>»</p>
+            <p>Hazte una foto y etiquétanos en Instagram.</p>
+            <a class="link-u" href="https://www.instagram.com/sidreriacachopolasbarricas" target="_blank" rel="noopener">@sidreriacachopolasbarricas →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERÍA DE AMBIENTE · desactivada hasta tener las fotos.
+         Para activarla: pon ambiente-1.jpg … ambiente-N.jpg en fotos-originales/,
+         ejecuta  python scripts/optimizar-fotos.py  y borra las dos líneas que
+         contienen solo «ACTIVAR GALERÍA» (justo debajo y al final de la sección).
+         Las clases is-wide (ancha) e is-tall (alta) crean la cuadrícula asimétrica;
+         las fotos se abren en el lightbox existente. Revisa el alt de cada foto. -->
+    <!-- ACTIVAR GALERÍA: borra esta línea
+    <section class="gallery" id="ambiente" aria-labelledby="gal-t">
+      <div class="wrap">
+        <div class="gallery__head">
+          <div>
+            <p class="kicker">Ambiente</p>
+            <h2 class="display" id="gal-t"><span class="line-mask"><span>La casa,</span></span><span class="line-mask"><span><em>por dentro</em></span></span></h2>
+          </div>
+          <p class="lede">Piedra, madera, sidra y sobremesa. Pulsa en una foto para verla en grande.</p>
+        </div>
+        <div class="gallery__grid">
+          <a class="gallery__item is-wide is-tall" href="assets/img/ambiente-1-2200.jpg" data-lightbox data-cursor="view" data-caption="Ambiente" data-reveal><picture><source type="image/webp" srcset="assets/img/ambiente-1-800.webp 800w, assets/img/ambiente-1-1400.webp 1400w" sizes="(max-width: 760px) 100vw, 66vw"><img src="assets/img/ambiente-1-800.jpg" srcset="assets/img/ambiente-1-800.jpg 800w, assets/img/ambiente-1-1400.jpg 1400w" sizes="(max-width: 760px) 100vw, 66vw" alt="[Describe la foto 1]" loading="lazy" decoding="async"></picture></a>
+          <a class="gallery__item is-tall" href="assets/img/ambiente-2-2200.jpg" data-lightbox data-cursor="view" data-caption="Ambiente" data-reveal><picture><source type="image/webp" srcset="assets/img/ambiente-2-800.webp 800w, assets/img/ambiente-2-1400.webp 1400w" sizes="(max-width: 760px) 50vw, 33vw"><img src="assets/img/ambiente-2-800.jpg" srcset="assets/img/ambiente-2-800.jpg 800w, assets/img/ambiente-2-1400.jpg 1400w" sizes="(max-width: 760px) 50vw, 33vw" alt="[Describe la foto 2]" loading="lazy" decoding="async"></picture></a>
+          <a class="gallery__item" href="assets/img/ambiente-3-2200.jpg" data-lightbox data-cursor="view" data-caption="Ambiente" data-reveal><picture><source type="image/webp" srcset="assets/img/ambiente-3-800.webp 800w, assets/img/ambiente-3-1400.webp 1400w" sizes="(max-width: 760px) 50vw, 33vw"><img src="assets/img/ambiente-3-800.jpg" srcset="assets/img/ambiente-3-800.jpg 800w, assets/img/ambiente-3-1400.jpg 1400w" sizes="(max-width: 760px) 50vw, 33vw" alt="[Describe la foto 3]" loading="lazy" decoding="async"></picture></a>
+          <a class="gallery__item" href="assets/img/ambiente-4-2200.jpg" data-lightbox data-cursor="view" data-caption="Ambiente" data-reveal><picture><source type="image/webp" srcset="assets/img/ambiente-4-800.webp 800w, assets/img/ambiente-4-1400.webp 1400w" sizes="(max-width: 760px) 50vw, 33vw"><img src="assets/img/ambiente-4-800.jpg" srcset="assets/img/ambiente-4-800.jpg 800w, assets/img/ambiente-4-1400.jpg 1400w" sizes="(max-width: 760px) 50vw, 33vw" alt="[Describe la foto 4]" loading="lazy" decoding="async"></picture></a>
+          <a class="gallery__item is-wide" href="assets/img/ambiente-5-2200.jpg" data-lightbox data-cursor="view" data-caption="Ambiente" data-reveal><picture><source type="image/webp" srcset="assets/img/ambiente-5-800.webp 800w, assets/img/ambiente-5-1400.webp 1400w" sizes="(max-width: 760px) 100vw, 66vw"><img src="assets/img/ambiente-5-800.jpg" srcset="assets/img/ambiente-5-800.jpg 800w, assets/img/ambiente-5-1400.jpg 1400w" sizes="(max-width: 760px) 100vw, 66vw" alt="[Describe la foto 5]" loading="lazy" decoding="async"></picture></a>
+          <a class="gallery__item is-tall" href="assets/img/ambiente-6-2200.jpg" data-lightbox data-cursor="view" data-caption="Ambiente" data-reveal><picture><source type="image/webp" srcset="assets/img/ambiente-6-800.webp 800w, assets/img/ambiente-6-1400.webp 1400w" sizes="(max-width: 760px) 50vw, 33vw"><img src="assets/img/ambiente-6-800.jpg" srcset="assets/img/ambiente-6-800.jpg 800w, assets/img/ambiente-6-1400.jpg 1400w" sizes="(max-width: 760px) 50vw, 33vw" alt="[Describe la foto 6]" loading="lazy" decoding="async"></picture></a>
+          <a class="gallery__item" href="assets/img/ambiente-7-2200.jpg" data-lightbox data-cursor="view" data-caption="Ambiente" data-reveal><picture><source type="image/webp" srcset="assets/img/ambiente-7-800.webp 800w, assets/img/ambiente-7-1400.webp 1400w" sizes="(max-width: 760px) 50vw, 33vw"><img src="assets/img/ambiente-7-800.jpg" srcset="assets/img/ambiente-7-800.jpg 800w, assets/img/ambiente-7-1400.jpg 1400w" sizes="(max-width: 760px) 50vw, 33vw" alt="[Describe la foto 7]" loading="lazy" decoding="async"></picture></a>
+          <a class="gallery__item is-wide" href="assets/img/ambiente-8-2200.jpg" data-lightbox data-cursor="view" data-caption="Ambiente" data-reveal><picture><source type="image/webp" srcset="assets/img/ambiente-8-800.webp 800w, assets/img/ambiente-8-1400.webp 1400w" sizes="(max-width: 760px) 100vw, 66vw"><img src="assets/img/ambiente-8-800.jpg" srcset="assets/img/ambiente-8-800.jpg 800w, assets/img/ambiente-8-1400.jpg 1400w" sizes="(max-width: 760px) 100vw, 66vw" alt="[Describe la foto 8]" loading="lazy" decoding="async"></picture></a>
+        </div>
+      </div>
+    </section>
+    ACTIVAR GALERÍA: borra también esta línea -->
+
+    <!-- RESERVA -->
+    <section class="book" id="reservar" aria-labelledby="book-t">
+      <div class="wrap book__grid">
+        <div class="book__head">
+          <p class="kicker">Reservas</p>
+          <h2 class="display" id="book-t"><span class="line-mask"><span>Te</span></span><span class="line-mask"><span><em>guardamos</em></span></span><span class="line-mask"><span>la mesa</span></span></h2>
+          <p class="lede">Elige día, hora y comensales. Te abrimos WhatsApp con la reserva ya escrita: solo tienes que enviarla y te confirmamos.</p>
+          <div class="live"><span class="status" data-status style="display:inline-flex"><span class="status__dot"></span><span data-status-text>Horario</span></span></div>
+          <p class="week__note" data-week-note>Horario de Navidad · hasta el 7 de enero</p>
+          <div class="week" data-week>
+            <div class="day" data-day="1"><span class="day__name">Lunes</span><span class="day__bar"><i style="left:14.29%;width:85.71%"></i><b></b></span><span class="day__hours">12:00 – 00:00</span></div>
+            <div class="day" data-day="2"><span class="day__name">Martes</span><span class="day__bar"><i style="left:14.29%;width:85.71%"></i><b></b></span><span class="day__hours">12:00 – 00:00</span></div>
+            <div class="day" data-day="3"><span class="day__name">Miércoles</span><span class="day__bar"><i style="left:14.29%;width:85.71%"></i><b></b></span><span class="day__hours">12:00 – 00:00</span></div>
+            <div class="day" data-day="4"><span class="day__name">Jueves</span><span class="day__bar"><i style="left:14.29%;width:85.71%"></i><b></b></span><span class="day__hours">12:00 – 00:00</span></div>
+            <div class="day" data-day="5"><span class="day__name">Viernes</span><span class="day__bar"><i style="left:14.29%;width:85.71%"></i><b></b></span><span class="day__hours">12:00 – 00:00</span></div>
+            <div class="day" data-day="6"><span class="day__name">Sábado</span><span class="day__bar"><i style="left:14.29%;width:85.71%"></i><b></b></span><span class="day__hours">12:00 – 00:00</span></div>
+            <div class="day" data-day="0"><span class="day__name">Domingo</span><span class="day__bar"><i style="left:14.29%;width:85.71%"></i><b></b></span><span class="day__hours">12:00 – 00:00</span></div>
+          </div>
+          </div>
+        </div>
+
+        <form class="form" data-book novalidate action="https://wa.me/34670432639" method="get" target="_blank" rel="noopener">
+          <h3 class="form__title">Solicitud de reserva</h3>
+          <p class="form__sub">Respuesta por WhatsApp en horario de apertura.</p>
+          <div class="form__grid">
+            <div class="field">
+              <label for="f-name">Nombre</label>
+              <input id="f-name" name="nombre" autocomplete="name" required placeholder="Tu nombre">
+              <span class="field__err"></span>
+            </div>
+            <div class="field">
+              <span class="lbl" id="f-pax-l">Comensales</span>
+              <div class="stepper" role="group" aria-labelledby="f-pax-l">
+                <button type="button" data-step="-1" aria-label="Menos comensales">−</button>
+                <output name="pax" aria-live="polite">2</output>
+                <button type="button" data-step="1" aria-label="Más comensales">+</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-date">Día</label>
+              <input id="f-date" name="dia" type="date" required>
+              <span class="field__err"></span>
+            </div>
+            <div class="field">
+              <label for="f-time">Hora</label>
+              <select id="f-time" name="hora" required><option value="">Elige primero el día</option></select>
+              <span class="field__err"></span>
+            </div>
+            <div class="field field--full">
+              <span class="lbl">Zona preferida</span>
+              <div class="zones">
+                <label><input type="radio" name="zona" value="Sin preferencia" checked><span>Sin preferencia</span></label>
+                <label><input type="radio" name="zona" value="Barrica"><span>Barrica</span></label>
+                <label><input type="radio" name="zona" value="Comedor"><span>Comedor</span></label>
+                <label><input type="radio" name="zona" value="Terraza"><span>Terraza</span></label>
+              </div>
+            </div>
+            <div class="field field--full">
+              <label for="f-notes">Comentarios</label>
+              <textarea id="f-notes" name="notas" rows="2" placeholder="Alergias, celíacos, trona, celebración…"></textarea>
+            </div>
+          </div>
+          <div class="form__actions">
+            <button type="submit" class="btn btn--dark" data-magnetic>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+              Enviar por WhatsApp</button>
+            <p class="form__alt">o llama al <a href="tel:+34942808207">942 80 82 07</a></p>
+          </div>
+          <p class="form__note">Tu reserva queda confirmada cuando te respondamos. No guardamos ningún dato en esta web.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- VISITA -->
+    <section class="visit" id="visita" aria-labelledby="visit-t">
+      <div class="wrap visit__grid">
+        <div>
+          <p class="kicker">Visítanos</p>
+          <h2 class="display" id="visit-t"><span class="line-mask"><span>En el</span></span><span class="line-mask"><span>Camino <em>Real</em></span></span></h2>
+          <div class="contact">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Sidrer%C3%ADa+Cachopo+Las+Barricas,+C.+Cam.+Real,+34,+39311+Cartes,+Cantabria" target="_blank" rel="noopener"><small>Dirección</small><span>C. Camino Real, 34<br>39311 Cartes, Cantabria</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            <a href="tel:+34942808207"><small>Teléfono</small><span>942 80 82 07</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            <a href="https://wa.me/34670432639" target="_blank" rel="noopener"><small>WhatsApp</small><span>670 43 26 39</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            <a href="https://www.instagram.com/sidreriacachopolasbarricas" target="_blank" rel="noopener"><small>Instagram</small><span>@sidreriacachopolasbarricas</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          </div>
+        </div>
+        <div class="map" data-map>
+          <div class="map__ph">
+            <div class="map__pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+            <p>Cartes, Cantabria</p>
+            <button class="btn btn--ghost" type="button" data-map-load>Cargar mapa interactivo</button>
+            <small>Al cargar el mapa se conectará con Google Maps.</small>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    Sidrería Cachopo Las Barricas · Cartes, Cantabria · Página oficial
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <p class="footer__claim">Sidra, cachopo y <em>cocina montañesa</em> en el valle del Besaya.</p>
+        <div><h2 class="footer__h">Horario</h2><ul data-hours-list><li>Todos los días · 12:00 – 00:00</li><li>Horario de Navidad, hasta el 7 de enero</li></ul></div>
+        <div><h2 class="footer__h">Contacto</h2><ul><li><a href="tel:+34942808207">942 80 82 07</a></li><li><a href="https://wa.me/34670432639" target="_blank" rel="noopener">WhatsApp 670 43 26 39</a></li><li>C. Camino Real, 34 · Cartes</li></ul></div>
+        <div><h2 class="footer__h">Explora</h2><ul><li><a href="#carta">Carta</a></li><li><a href="#menus">Menús</a></li><li><a href="docs/carta.pdf" target="_blank" rel="noopener">Carta en PDF</a></li><li><a href="https://www.instagram.com/sidreriacachopolasbarricas" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+      </div>
+      <div class="footer__word" aria-hidden="true">Las <em>Barricas</em></div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> Sidrería Cachopo Las Barricas · Cartes, Cantabria</span>
+        <nav class="footer__legal" aria-label="Información legal">
+          <a href="aviso-legal.html">Aviso legal</a>
+          <a href="privacidad.html">Privacidad</a>
+          <a href="cookies.html">Cookies</a>
+        </nav>
+        <a href="#inicio" class="totop">Volver arriba <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+      </div>
+    </div>
   </footer>
+
+  <!-- MOBILE DOCK -->
+  <nav class="dock" aria-label="Acciones rápidas">
+    <a href="tel:+34942808207"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Llamar</a>
+    <a href="#carta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg>Carta</a>
+    <a href="#reservar">Reservar</a>
+  </nav>
+
+  <!-- LIGHTBOX -->
+  <div class="lb" role="dialog" aria-modal="true" aria-label="Galería" hidden>
+    <figure><img alt=""><figcaption><span data-lb-cap></span><span data-lb-idx></span></figcaption></figure>
+    <button class="lb__btn lb__close" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="lb__btn lb__prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="lb__btn lb__next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>
